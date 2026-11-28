@@ -52,3 +52,11 @@
 .zsh_history
 .git-credentials
 .netrc
+
+# Local overrides and private backups
+.zshrc.local
+.gitconfig.local
+backups/
+*.plist
+*.mobileconfig
+.zsh_sessions/
