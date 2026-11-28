@@ -121,3 +121,26 @@ alias ls='colorls'
 alias terminal='open -a iTerm'
 
 PROMPT='%n~$'
+
+# Node
+export PATH="/opt/homebrew/Cellar/node@20/20.18.3/bin:$PATH"
+
+# Java
+export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
+export CPPFLAGS="-I/opt/homebrew/opt/openjdk@21/include"
+
+# NVM Configuration
+export NVM_DIR="$HOME/.nvm"
+[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
+[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/afroz/.lmstudio/bin"
+# End of LM Studio CLI section
+
+export EDITOR=nano
+export VISUAL=nano
+
+export ANDROID_HOME=$HOME/Library/Android/sdk
+export PATH=$PATH:$ANDROID_HOME/emulator
+export PATH=$PATH:$ANDROID_HOME/platform-tools

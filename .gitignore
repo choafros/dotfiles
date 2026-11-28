@@ -39,3 +39,16 @@
 *.rar
 *.7z
 *.dmg
+# Secrets and machine-specific configuration
+.env
+.env.*
+!.env.example
+.ssh/
+.aws/
+.gnupg/
+*.pem
+*.key
+*.local
+.zsh_history
+.git-credentials
+.netrc
