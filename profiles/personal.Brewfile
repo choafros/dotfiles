@@ -1,0 +1,5 @@
+cask "qbittorrent"
+cask "tor-browser"
+cask "transmission"
+cask "vlc"
+cask "whatsapp"

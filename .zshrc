@@ -79,7 +79,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(git zsh-syntax-highlighting zsh-autosuggestions)
 
-source $ZSH/oh-my-zsh.sh
+[[ ! -r "$ZSH/oh-my-zsh.sh" ]] || source "$ZSH/oh-my-zsh.sh"
 
 # User configuration
 
@@ -113,29 +113,34 @@ source $ZSH/oh-my-zsh.sh
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-source /opt/homebrew/opt/chruby/share/chruby/chruby.sh
-source /opt/homebrew/opt/chruby/share/chruby/auto.sh
-chruby ruby-3.3.6
+if [[ -n "$HOMEBREW_PREFIX" && -r "$HOMEBREW_PREFIX/opt/chruby/share/chruby/chruby.sh" ]]; then
+  source "$HOMEBREW_PREFIX/opt/chruby/share/chruby/chruby.sh"
+  [[ ! -r "$HOMEBREW_PREFIX/opt/chruby/share/chruby/auto.sh" ]] || source "$HOMEBREW_PREFIX/opt/chruby/share/chruby/auto.sh"
+  [[ ! -x "$HOME/.rubies/ruby-3.3.6/bin/ruby" ]] || chruby ruby-3.3.6
+fi
 
-alias ls='colorls'
+command -v colorls >/dev/null 2>&1 && alias ls='colorls'
 alias terminal='open -a iTerm'
 
 PROMPT='%n~$'
 
 # Node
-export PATH="/opt/homebrew/Cellar/node@20/20.18.3/bin:$PATH"
+[[ -z "$HOMEBREW_PREFIX" || ! -d "$HOMEBREW_PREFIX/opt/node@20/bin" ]] || export PATH="$HOMEBREW_PREFIX/opt/node@20/bin:$PATH"
 
 # Java
-export PATH="/opt/homebrew/opt/openjdk@21/bin:$PATH"
-export CPPFLAGS="-I/opt/homebrew/opt/openjdk@21/include"
+if [[ -n "$HOMEBREW_PREFIX" && -d "$HOMEBREW_PREFIX/opt/openjdk@21/bin" ]]; then
+  export PATH="$HOMEBREW_PREFIX/opt/openjdk@21/bin:$PATH"
+  export JAVA_HOME="$HOMEBREW_PREFIX/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home"
+  export CPPFLAGS="-I$HOMEBREW_PREFIX/opt/openjdk@21/include"
+fi
 
 # NVM Configuration
 export NVM_DIR="$HOME/.nvm"
-[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
-[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
+[ -s "$HOMEBREW_PREFIX/opt/nvm/nvm.sh" ] && \. "$HOMEBREW_PREFIX/opt/nvm/nvm.sh"  # This loads nvm
+[ -s "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm" ] && \. "$HOMEBREW_PREFIX/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
 
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/afroz/.lmstudio/bin"
+export PATH="$PATH:$HOME/.lmstudio/bin"
 # End of LM Studio CLI section
 
 export EDITOR=nano
@@ -144,3 +149,6 @@ export VISUAL=nano
 export ANDROID_HOME=$HOME/Library/Android/sdk
 export PATH=$PATH:$ANDROID_HOME/emulator
 export PATH=$PATH:$ANDROID_HOME/platform-tools
+
+# Machine-specific settings (not tracked)
+[[ ! -r "$HOME/.zshrc.local" ]] || source "$HOME/.zshrc.local"
